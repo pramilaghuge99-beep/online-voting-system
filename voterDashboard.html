@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Voter Dashboard</title>
+
+<link href="contact.html" rel="stylesheet">
+<link href="admin.html" rel="stylesheet">
+<link href="about.html" rel="stylesheet">
+<link href="login.html" rel="stylesheet">
+
+
+
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* 3D Animated Background */
+body{
+    display:flex;
+    min-height:100vh;
+    overflow:hidden;
+    background: linear-gradient(-45deg,#0f2027,#203a43,#2c5364,#1c1c1c);
+    background-size:400% 400%;
+    animation:gradientMove 12s ease infinite;
+    flex-direction:column;
+}
+
+@keyframes gradientMove{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+/* Floating circles animation */
+body::before{
+    content:"";
+    position:absolute;
+    width:600px;
+    height:600px;
+    background:rgba(74,222,128,0.15);
+    border-radius:50%;
+    top:-200px;
+    left:-200px;
+    animation:float 8s ease-in-out infinite;
+}
+
+body::after{
+    content:"";
+    position:absolute;
+    width:500px;
+    height:500px;
+    background:rgba(0,255,255,0.1);
+    border-radius:50%;
+    bottom:-200px;
+    right:-200px;
+    animation:float 10s ease-in-out infinite reverse;
+}
+
+@keyframes float{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(30px);}
+}
+
+/* Top Navigation Menu */
+nav{
+    width:100%;
+    background:rgba(0,0,0,0.5);
+    padding:15px 0;
+    position:fixed;
+    top:0;
+    left:0;
+    display:flex;
+    justify-content:center;
+    gap:40px;
+    z-index:5;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    font-weight:600;
+    font-size:16px;
+    transition:0.3s;
+}
+
+nav a:hover{
+    color:#ffdd59;
+}
+
+
+.page-container{
+    display:flex;
+    width:100%;
+    margin-top:70px; 
+}
+
+
+.sidebar{
+    width:230px;
+    background:rgba(17,24,39,0.9);
+    padding:25px;
+    color:white;
+    backdrop-filter:blur(10px);
+    box-shadow:5px 0 20px rgba(0,0,0,0.4);
+    z-index:2;
+}
+
+.sidebar h2{
+    text-align:center;
+    margin-bottom:40px;
+    font-size:22px;
+    color:#4ade80;
+}
+
+.sidebar a{
+    display:block;
+    color:white;
+    text-decoration:none;
+    padding:12px;
+    margin:12px 0;
+    border-radius:10px;
+    transition:0.4s;
+}
+
+.sidebar a:hover{
+    background:#4ade80;
+    color:black;
+    transform:translateX(8px);
+}
+
+/* Main */
+.main{
+    flex:1;
+    padding:40px;
+    color:white;
+    z-index:2;
+}
+
+.header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:40px;
+}
+
+.profile{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.profile-circle{
+    width:50px;
+    height:50px;
+    border-radius:50%;
+    background:linear-gradient(135deg,#4ade80,#00f2fe);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-weight:bold;
+    font-size:18px;
+    color:black;
+    box-shadow:0 5px 15px rgba(0,0,0,0.5);
+}
+
+/* Cards */
+.cards{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px,1fr));
+    gap:25px;
+}
+
+.card{
+    background:rgba(255,255,255,0.08);
+    padding:30px;
+    border-radius:20px;
+    backdrop-filter:blur(12px);
+    box-shadow:0 15px 35px rgba(0,0,0,0.5);
+    transition:0.4s;
+    transform-style:preserve-3d;
+}
+
+.card:hover{
+    transform:rotateY(8deg) rotateX(5deg) scale(1.05);
+    box-shadow:0 20px 40px rgba(0,0,0,0.8);
+}
+
+.card h3{
+    margin-bottom:15px;
+    font-size:20px;
+}
+
+.card p{
+    font-size:14px;
+    opacity:0.8;
+}
+
+.btn{
+    margin-top:20px;
+    padding:12px;
+    border:none;
+    border-radius:25px;
+    cursor:pointer;
+    background:linear-gradient(135deg,#4ade80,#00f2fe);
+    color:black;
+    font-weight:bold;
+    transition:0.3s;
+    width:100%;
+}
+
+.btn:hover{
+    transform:scale(1.1);
+}
+
+/* Footer */
+.footer{
+    margin-top:50px;
+    font-size:13px;
+    opacity:0.7;
+}
+</style>
+</head>
+
+<body>
+
+
+<div class="page-container">
+    <div class="sidebar">
+        <h2>🗳 Voting Panel</h2>
+        <a href="candidateList.html">View Candidates</a>
+        <a href="vote.html">Cast Vote</a>
+        <a href="result.html">View Results</a>
+        <a href="login.html">Logout</a>
+    </div>
+
+    <div class="main">
+        <div class="header">
+            <h1>Dashboard</h1>
+            <div class="profile">
+                <div class="profile-circle">P</div>
+                <span>Welcome, Voter</span>
+            </div>
+        </div>
+
+        <div class="cards">
+            <div class="card">
+                <h3>🧾 Candidates</h3>
+                <p>View all available candidates and their details.</p>
+                <button class="btn" onclick="location.href='candidateList.html'">Open</button>
+            </div>
+
+            <div class="card">
+                <h3>🗳 Cast Vote</h3>
+                <p>Select your preferred candidate securely.</p>
+                <button class="btn" onclick="location.href='vote.html'">Vote Now</button>
+            </div>
+
+            <div class="card">
+                <h3>📊 Results</h3>
+                <p>Check live voting results and statistics.</p>
+                <button class="btn" onclick="location.href='result.html'">View</button>
+            </div>
+        </div>
+
+        <div class="footer">
+            © 2026 Online Voting System | Secure & Transparent
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

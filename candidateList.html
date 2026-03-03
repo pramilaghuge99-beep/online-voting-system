@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Candidate List</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Roboto', sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:flex-start;
+    padding:40px 20px;
+    perspective:1200px;
+    overflow:hidden;
+    background:#0f2027;
+    color:white;
+    position:relative;
+}
+
+/* Animated Gradient Background */
+body::before{
+    content:"";
+    position:absolute;
+    width:300%;
+    height:300%;
+    top:-100%;
+    left:-100%;
+    background: linear-gradient(
+        45deg,
+        #ff512f,
+        #dd2476,
+        #1e3c72,
+        #2a5298,
+        #00c6ff,
+        #0072ff
+    );
+    background-size: 600% 600%;
+    animation: moveGradient 20s ease infinite;
+    transform: rotate(25deg);
+    z-index:-2;
+}
+
+body::after{
+    content:"";
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:
+        radial-gradient(circle at 20% 30%, rgba(255,255,255,0.15) 0%, transparent 40%),
+        radial-gradient(circle at 80% 70%, rgba(255,255,255,0.1) 0%, transparent 40%),
+        radial-gradient(circle at 50% 90%, rgba(255,255,255,0.1) 0%, transparent 40%);
+    animation: floatBg 15s ease-in-out infinite alternate;
+    z-index:-1;
+}
+
+@keyframes moveGradient{
+    0% {background-position:0% 50%;}
+    50% {background-position:100% 50%;}
+    100% {background-position:0% 50%;}
+}
+
+@keyframes floatBg{
+    from{ transform: translateY(-20px) translateX(-20px);}
+    to{ transform: translateY(20px) translateX(20px);}
+}
+
+/* Top Navigation Menu */
+nav{
+    width:100%;
+    background:rgba(0,0,0,0.5);
+    padding:15px 0;
+    position:fixed;
+    top:0;
+    left:0;
+    display:flex;
+    justify-content:center;
+    gap:40px;
+    z-index:5;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    font-weight:600;
+    font-size:16px;
+    transition:0.3s;
+}
+
+nav a:hover{
+    color:#ffdd59;
+}
+
+h1{
+    text-align:center;
+    margin-bottom:40px;
+    font-size:36px;
+    letter-spacing:1px;
+    text-shadow: 2px 2px 20px rgba(0,0,0,0.6);
+    margin-top:80px; /* space for nav */
+}
+
+.container{
+    max-width:1000px;
+    width:100%;
+    display:flex;
+    flex-direction:column;
+    gap:30px;
+}
+
+table{
+    width:100%;
+    border-collapse:separate;
+    border-spacing:0;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(15px);
+    transform-style: preserve-3d;
+    transition: transform 0.5s ease, box-shadow 0.5s ease;
+}
+
+table:hover{
+    transform: rotateX(8deg) rotateY(8deg);
+    box-shadow: 0 35px 70px rgba(0,0,0,0.8);
+}
+
+th, td{
+    padding:20px;
+    text-align:center;
+    color:white;
+}
+
+th{
+    background: rgba(0,0,0,0.5);
+    font-size:16px;
+    letter-spacing:1px;
+}
+
+tr:hover{
+    background: rgba(255,255,255,0.15);
+}
+
+.avatar{
+    width:50px;
+    height:50px;
+    border-radius:50%;
+    background: linear-gradient(135deg,#ff6b6b,#f06595);
+    display:inline-flex;
+    justify-content:center;
+    align-items:center;
+    font-weight:bold;
+    font-size:18px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+}
+
+.vote-btn{
+    padding:10px 22px;
+    border:none;
+    border-radius:25px;
+    background: linear-gradient(135deg,#00f260,#0575e6);
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.vote-btn:hover{
+    transform: scale(1.15);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+}
+
+.back-btn{
+    display:block;
+    margin:40px auto 0;
+    padding:12px 30px;
+    border:none;
+    border-radius:25px;
+    background: linear-gradient(135deg,#f7971e,#ffd200);
+    color:black;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.back-btn:hover{
+    background:white;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🗳 Candidate List</h1>
+
+<div class="container">
+    <table>
+        <tr>
+            <th>Photo</th>
+            <th>Candidate Name</th>
+            <th>Party</th>
+            <th>Action</th>
+        </tr>
+
+        <tr>
+            <td><div class="avatar">A</div></td>
+            <td>Abijit Aaba</td>
+            <td>Party One</td>
+            <td><button class="vote-btn" onclick="vote()">Vote</button></td>
+        </tr>
+
+        <tr>
+            <td><div class="avatar">B</div></td>
+            <td>Pratibha Patil</td>
+            <td>Party Two</td>
+            <td><button class="vote-btn" onclick="vote()">Vote</button></td>
+        </tr>
+
+        <tr>
+            <td><div class="avatar">C</div></td>
+            <td>Ajit Dada</td>
+            <td>Party Three</td>
+            <td><button class="vote-btn" onclick="vote()">Vote</button></td>
+        </tr>
+    </table>
+
+    <button class="back-btn" onclick="location.href='voterDashboard.html'">
+        ⬅ Back to Dashboard
+    </button>
+</div>
+
+<script>
+function vote(){
+    window.location.href = "vote.html";
+}
+</script>
+
+</body>
+</html>

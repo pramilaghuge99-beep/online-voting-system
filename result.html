@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Voting Result</title>
+
+<style>
+*{
+    margin:100;
+    padding:100;
+    box-sizing:border-box;
+}
+
+body{
+    font-family: Arial, sans-serif;
+    text-align:center;
+    margin-top:100px;
+    background: linear-gradient(135deg,#1d2671,#c33764);
+    color:white;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+}
+
+
+nav{
+    width:100%;
+    background:rgba(0,0,0,0.5);
+    padding:15px 0;
+    position:fixed;
+    top:0;
+    left:0;
+    display:flex;
+    justify-content:center;
+    gap:40px;
+    z-index:5;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    font-weight:600;
+    font-size:18px;
+    transition:0.3s;
+}
+
+nav a:hover{
+    color:#ffdd59;
+}
+
+.result-box{
+    background: rgba(255,255,255,0.1);
+    padding:30px;
+    width:360px;
+    margin:auto;
+    border-radius:15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+</style>
+</head>
+
+<body>
+
+<div class="result-box">
+    <h2>🎉 Live Voting Result</h2>
+    <div id="voteResult"></div>
+</div>
+
+<script>
+let candidates = [
+    "Abijit Aaba",
+    "Pratibha Patil",
+    "Ajit Dada"
+];
+
+let votes = JSON.parse(localStorage.getItem("votes")) || {};
+
+let output = "";
+
+candidates.forEach(function(name){
+    let count = votes[name] || 0;
+    output += "<p>" + name + " : " + count + " votes</p>";
+});
+
+document.getElementById("voteResult").innerHTML = output;
+</script>
+
+</body>
+</html>

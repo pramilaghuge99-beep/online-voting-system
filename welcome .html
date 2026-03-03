@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Online Voting System</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(-45deg, #003366, #0066cc, #00cc99, #003366);
+    background-size: 400% 400%;
+    animation: gradientBG 10s ease infinite;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* MENU STYLE */
+.menu {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: black;
+    padding: 12px;
+    text-align: center;
+    z-index: 1000;
+}
+
+.menu a {
+    color: white;
+    margin: 15px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.menu a:hover {
+    color: #00cc99;
+}
+
+.box {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(15px);
+    width: 420px;
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    color: white;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    animation: fadeIn 1.5s ease;
+    margin-top: 60px; /* space for menu */
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+h1 {
+    margin-bottom: 15px;
+    font-size: 28px;
+}
+
+p {
+    margin-bottom: 25px;
+    font-size: 15px;
+}
+
+button {
+    width: 220px;
+    padding: 12px;
+    margin: 12px;
+    background: linear-gradient(45deg, #00cc99, #0066cc);
+    color: white;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.05);
+    background: linear-gradient(45deg, #0066cc, #00cc99);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+a {
+    text-decoration: none;
+}
+
+@media (max-width: 500px) {
+    .box {
+        width: 90%;
+        padding: 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- MENU START -->
+<div class="menu">
+    <a href="index.html">index</a>
+    <a href="home.html">Home</a>
+    <a href="register.html">Register</a>
+    <a href="admin.html">Admin</a>
+    <a href="candidatelist.html">Candidates</a>
+    <a href="about.html">about</a>
+    <a href="login.html">login</a>
+    <a href="voterDashboard.html">voterDashboard</a>
+    <a href="contact.html">contact</a>
+    <a href="vote.html">vote</a>
+    <a href="result.html">Results</a>
+</div>
+<!-- MENU END -->
+
+<div class="box">
+    <h1>🗳 Online Voting System</h1>
+    <p>
+        Welcome to the Secure Online Voting Platform.<br>
+        Vote safely and transparently from anywhere.
+    </p>
+
+    <a href="register.html">
+        <button>New Voter Registration</button>
+    </a>
+
+    <br>
+
+    <a href="adminLogin.html">
+        <button>Admin Login</button>
+    </a>
+</div>
+
+</body>
+</html>

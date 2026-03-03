@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Online Voting System</title>
+
+<link href="admin.html" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    background:linear-gradient(135deg,#1e3c72,#2a5298);
+    color:white;
+    text-align:center;
+    overflow-x:hidden;
+}
+
+/* Navigation Menu */
+nav{
+    width:100%;
+    background:rgba(0,0,0,0.3);
+    padding:15px 0;
+    position:fixed;
+    top:0;
+    left:0;
+    display:flex;
+    justify-content:center;
+    gap:40px;
+    z-index:100;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    font-weight:600;
+    font-size:16px;
+    transition:0.3s;
+}
+
+nav a:hover{
+    color:#ffdd59;
+}
+
+
+.container{
+    margin-top:100px;
+    animation:fadeIn 2s ease-in-out;
+}
+
+h1{
+    font-size:50px;
+    margin-bottom:20px;
+}
+
+p{
+    font-size:18px;
+    margin-bottom:30px;
+    opacity:0.9;
+}
+
+button{
+    padding:12px 25px;
+    margin:10px;
+    border:none;
+    border-radius:30px;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.register-btn{
+    background:#ff512f;
+    color:white;
+}
+
+.login-btn{
+    background:#38ef7d;
+    color:black;
+}
+
+button:hover{
+    transform:scale(1.1);
+    box-shadow:0 5px 15px rgba(0,0,0,0.4);
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(40px);}
+    to{opacity:1; transform:translateY(0);}
+}
+</style>
+</head>
+<body>
+
+
+<nav
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+</nav>
+
+<div class="container">
+    <h1>🗳 Online Voting System</h1>
+    <p>Secure • Transparent • Fast Digital Voting Platform</p>
+   
+</div>
+
+<script>
+
+setTimeout(function(){
+    window.location.href="register.html";
+},3000);
+
+function goRegister(){
+    window.location.href="register.html";
+}
+
+function goLogin(){
+    window.location.href="login.html";
+}
+</script>
+
+</body>
+</html>

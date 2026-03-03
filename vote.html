@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cast Your Vote</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', sans-serif;
+}
+
+/* Gradient Background */
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+    background:linear-gradient(120deg,#141e30,#243b55,#2c5364);
+    background-size:300% 300%;
+    animation:gradientMove 10s ease infinite;
+    padding-top:70px; /* space for top menu */
+}
+
+@keyframes gradientMove{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+/* Top Navigation Menu */
+nav{
+    width:100%;
+    background:rgba(0,0,0,0.5);
+    padding:15px 0;
+    position:fixed;
+    top:0;
+    left:0;
+    display:flex;
+    justify-content:center;
+    gap:40px;
+    z-index:5;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    font-weight:600;
+    font-size:16px;
+    transition:0.3s;
+}
+
+nav a:hover{
+    color:#ffdd59;
+}
+
+/* Vote Container */
+.vote-container{
+    width:420px;
+    padding:40px;
+    background:rgba(255,255,255,0.1);
+    backdrop-filter:blur(18px);
+    border-radius:20px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.6);
+    text-align:center;
+    color:white;
+    animation:fadeIn 1.2s ease;
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(20px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+h2{
+    margin-bottom:25px;
+    letter-spacing:1px;
+}
+
+.option{
+    background:rgba(255,255,255,0.08);
+    padding:15px;
+    margin:12px 0;
+    border-radius:12px;
+    display:flex;
+    align-items:center;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.option:hover{
+    background:rgba(255,255,255,0.2);
+    transform:scale(1.02);
+}
+
+.option input{
+    margin-right:12px;
+    transform:scale(1.2);
+}
+
+.vote-btn{
+    margin-top:25px;
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:25px;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+    background:linear-gradient(45deg,#00c6ff,#0072ff);
+    color:white;
+    transition:0.3s;
+}
+
+.vote-btn:hover{
+    transform:scale(1.05);
+    box-shadow:0 8px 20px rgba(0,0,0,0.5);
+}
+
+/* Popup */
+.popup{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.7);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    visibility:hidden;
+    z-index:10;
+}
+
+.popup-content{
+    background:white;
+    color:black;
+    padding:30px;
+    border-radius:15px;
+    text-align:center;
+    width:320px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="vote-container">
+    <h2>🗳 Cast Your Vote</h2>
+
+    <form id="voteForm">
+
+        <label class="option">
+            <input type="radio" name="candidate" value="Ajit dada">
+            Ajit dada
+        </label>
+
+        <label class="option">
+            <input type="radio" name="candidate" value="Pratibha Patil">
+            Pratibha Patil
+        </label>
+
+        <label class="option">
+            <input type="radio" name="candidate" value="Abijit Aaba">
+            Abijit Aaba
+        </label>
+
+        <button type="button" class="vote-btn" onclick="confirmVote()">
+            Submit Vote
+        </button>
+
+    </form>
+</div>
+
+<!-- Confirmation Popup -->
+<div class="popup" id="popup">
+    <div class="popup-content">
+        <h3>✅ Vote Submitted Successfully!</h3>
+        <p id="selectedCandidate"></p>
+        <p>Redirecting to result page...</p>
+    </div>
+</div>
+
+<script>
+let voted = false;
+
+function confirmVote(){
+    if(voted){
+        alert("❌ You have already voted!");
+        return;
+    }
+
+    const selected = document.querySelector('input[name="candidate"]:checked');
+
+    if(!selected){
+        alert("⚠ Please select a candidate before voting.");
+        return;
+    }
+
+    voted = true;
+
+    document.getElementById("selectedCandidate").innerText =
+        "You voted for: " + selected.value;
+
+    document.getElementById("popup").style.visibility = "visible";
+
+    setTimeout(function(){
+        window.location.href="result.html";
+    },3000);
+}
+</script>
+
+</body>
+</html>

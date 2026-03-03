@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Voter Registration</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+/* Animated Gradient Background */
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    flex-direction:column;
+    background: linear-gradient(-45deg,#667eea,#764ba2,#2c5364,#0f2027);
+    background-size:400% 400%;
+    animation: gradientMove 12s ease infinite;
+}
+
+@keyframes gradientMove{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+/* Floating Glow Circles */
+body::before, body::after{
+    content:"";
+    position:absolute;
+    border-radius:50%;
+    filter:blur(80px);
+    z-index:0;
+}
+
+body::before{
+    width:400px;
+    height:400px;
+    background:#4ade80;
+    top:-150px;
+    left:-150px;
+}
+
+body::after{
+    width:350px;
+    height:350px;
+    background:#00f2fe;
+    bottom:-150px;
+    right:-150px;
+}
+
+/* Navigation Menu */
+nav{
+    width:100%;
+    background:rgba(0,0,0,0.3);
+    padding:15px 0;
+    position:fixed;
+    top:0;
+    left:0;
+    display:flex;
+    justify-content:center;
+    gap:40px;
+    z-index:10;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    font-weight:600;
+    font-size:16px;
+    transition:0.3s;
+}
+
+nav a:hover{
+    color:#ffdd59;
+}
+
+/* Registration Box */
+.register-box{
+    width:420px;
+    padding:40px;
+    border-radius:20px;
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(15px);
+    box-shadow:0 15px 35px rgba(0,0,0,0.5);
+    text-align:center;
+    color:white;
+    position:relative;
+    z-index:1;
+    animation:fadeIn 1s ease;
+    margin-top:100px; /* prevent overlap with nav */
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(30px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+.register-box h2{
+    margin-bottom:25px;
+    font-weight:600;
+}
+
+/* Input Fields */
+.input-group{
+    position:relative;
+    margin:15px 0;
+}
+
+.input-group input{
+    width:100%;
+    padding:12px 15px;
+    border:none;
+    border-radius:30px;
+    outline:none;
+    font-size:14px;
+    background:rgba(255,255,255,0.15);
+    color:white;
+    transition:0.3s;
+}
+
+.input-group input::placeholder{
+    color:#ddd;
+}
+
+.input-group input:focus{
+    background:rgba(255,255,255,0.25);
+    transform:scale(1.05);
+}
+
+
+button{
+    width:100%;
+    padding:12px;
+    margin-top:20px;
+    border:none;
+    border-radius:30px;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+    background:linear-gradient(135deg,#4ade80,#00f2fe);
+    color:black;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.1);
+}
+
+.error{
+    margin-top:15px;
+    font-size:14px;
+    color:#ff6b6b;
+}
+.success{
+    color:#4ade80;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Navigation Menu -->
+<nav>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+</nav>
+
+<div class="register-box">
+    <h2>🗳 Voter Registration</h2>
+
+    <div class="input-group">
+        <input type="text" id="name" placeholder="Full Name">
+    </div>
+
+    <div class="input-group">
+        <input type="text" id="voterid" placeholder="Voter ID">
+    </div>
+
+    <div class="input-group">
+        <input type="number" id="age" placeholder="Age">
+    </div>
+
+    <div class="input-group">
+        <input type="password" id="pass" placeholder="Create Password">
+    </div>
+
+    <div class="input-group">
+        <input type="password" id="cpass" placeholder="Confirm Password">
+    </div>
+
+    <button onclick="register()">Register</button>
+
+    <p id="message" class="error"></p>
+</div>
+
+<script>
+function register() {
+    let name = document.getElementById("name").value;
+    let voterid = document.getElementById("voterid").value;
+    let age = document.getElementById("age").value;
+    let pass = document.getElementById("pass").value;
+    let cpass = document.getElementById("cpass").value;
+    let message = document.getElementById("message");
+
+    if(name==="" || voterid==="" || age==="" || pass==="" || cpass===""){
+        message.innerHTML="❌ Please fill all fields.";
+        message.className="error";
+        return;
+    }
+
+    if(age < 18){
+        message.innerHTML="❌ Age must be 18 or above to register.";
+        message.className="error";
+        return;
+    }
+
+    if(pass !== cpass){
+        message.innerHTML="❌ Passwords do not match.";
+        message.className="error";
+        return;
+    }
+
+    message.className="success";
+    message.innerHTML="✅ Registration Successful!";
+    
+    setTimeout(()=>{
+        window.location.href="login.html";
+    },3000);
+}
+</script>
+
+</body>
+</html>
